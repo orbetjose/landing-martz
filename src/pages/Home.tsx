@@ -29,12 +29,12 @@ const heroSlides: HeroSlide[] = [
     description: [
       [
         { text: "Conectamos a los mejores " },
-        { text: "artistas", font: "hero" },
+        { text: "artistas" },
         { text: " con clientes que buscan entretenimiento excepcional." },
       ],
       [
         { text: "Encuentra el " },
-        { text: "talento ideal", font: "hero" },
+        { text: "talento ideal" },
         { text: " para celebrar a tu manera." },
       ],
     ],
@@ -52,7 +52,7 @@ const heroSlides: HeroSlide[] = [
       ],
       [
         { text: "Crea una " },
-        { text: "celebración única", font: "hero" },
+        { text: "celebración única" },
         { text: " con el entretenimiento ideal." },
       ],
     ],
@@ -70,7 +70,7 @@ const heroSlides: HeroSlide[] = [
       ],
       [
         { text: "Haz que cada momento sea " },
-        { text: "especial", font: "hero" },
+        { text: "especial" },
         { text: "." },
       ],
     ],
