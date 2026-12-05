@@ -8,6 +8,144 @@ import { getFormApiEndpoint, submitLeadForm } from "../components/leadFormApi";
 
 const CONTACT_API_URL = getFormApiEndpoint("contactos");
 
+type HeroDescriptionSegment = {
+  text: string;
+  font?: "hero";
+};
+
+type HeroDescriptionParagraph = HeroDescriptionSegment[];
+
+type HeroSlide = {
+  title: string;
+  italicTitle: string;
+  description: HeroDescriptionParagraph[];
+  image: string;
+};
+
+const heroSlides: HeroSlide[] = [
+  {
+    title: "Encuentra el",
+    italicTitle: "Talento perfecto para tu evento",
+    description: [
+      [
+        { text: "Conectamos a los mejores " },
+        { text: "artistas", font: "hero" },
+        { text: " con clientes que buscan entretenimiento excepcional." },
+      ],
+      [
+        { text: "Encuentra el " },
+        { text: "talento ideal", font: "hero" },
+        { text: " para celebrar a tu manera." },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/KARAOKE.webp",
+  },
+  {
+    title: "Haz de tu evento",
+    italicTitle: "un momento inolvidable",
+    description: [
+      [
+        {
+          text: "Descubre cantantes, DJs, karaoke y más.",
+        },
+      ],
+      [
+        { text: "Crea una " },
+        { text: "celebración única", font: "hero" },
+        { text: " con el entretenimiento ideal." },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/DJ.webp",
+  },
+  {
+    title: "Elige el show",
+    italicTitle: "ideal para celebrar",
+    description: [
+      [
+        {
+          text: "Encuentra el entretenimiento ideal para tu evento.",
+        },
+      ],
+      [
+        { text: "Haz que cada momento sea " },
+        { text: "especial", font: "hero" },
+        { text: "." },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/MUSICA-EN-VIVO.webp",
+  },
+  {
+    title: "Celebra a tu manera",
+    italicTitle: "con el mejor talento",
+    description: [
+      [
+        {
+          text: "Encuentra artistas y servicios que se adaptan al estilo de tu celebración.",
+        },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/DJ.webp",
+  },
+  {
+    title: "Tu próxima celebración",
+    italicTitle: "empieza aquí",
+    description: [
+      [
+        {
+          text: "Haz realidad tu idea con opciones de entretenimiento para cada ocasión.",
+        },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/Cantante.webp",
+  },
+  {
+    title: "Todo para tu evento",
+    italicTitle: "en un solo lugar",
+    description: [
+      [
+        {
+          text: "Explora opciones, compara servicios y encuentra lo que necesitas para celebrar.",
+        },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/Cantante.webp",
+  },
+  {
+    title: "Momentos únicos",
+    italicTitle: "con buena música",
+    description: [
+      [
+        {
+          text: "Conecta con artistas que llenarán tu evento de energía y buenos recuerdos.",
+        },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/MUSICA-EN-VIVO.webp",
+  },
+  {
+    title: "Planea con confianza",
+    italicTitle: "y disfruta el evento",
+    description: [
+      [
+        {
+          text: "Encuentra el equipo y el entretenimiento ideales para que cada detalle cuente.",
+        },
+      ],
+    ],
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/Produccion-de-eventos.webp",
+  },
+];
+
+const heroImages = [...new Set(heroSlides.map((slide) => slide.image))];
+
 const values = [
   {
     title: "Pasión",
@@ -308,37 +446,64 @@ const trustFeatures: TrustFeature[] = [
 
 const serviceCards = [
   {
-    title: "Música en Vivo",
+    title: "Cantantes",
     description:
-      "Desde bandas completas hasta solistas, encuentra el sonido perfecto para tu evento.",
+      "Cantantes talentosos y shows en vivo que llenan tu evento de emoción, energía y música inolvidable.",
     image:
       "https://wp.martzentertainment.com/wp-content/uploads/2026/09/music-image.webp",
-    imageAlt: "Músicos en vivo durante una celebración",
+    imageAlt: "Cantante interpretando música en vivo durante un evento",
   },
   {
-    title: "Fotografía y Video",
+    title: "DJ",
     description:
-      "Captura cada momento con profesionales que cuentan tu historia.",
+      "DJs profesionales, mezclas increíbles y la mejor energía para mantener la fiesta encendida.",
     image:
       "https://wp.martzentertainment.com/wp-content/uploads/2026/09/fotografia-image.webp",
-    imageAlt: "Cámara profesional de fotografía y video",
+    imageAlt: "DJ mezclando música para animar la fiesta",
   },
   {
-    title: "Catering y Bartenders",
+    title: "Karaoke",
     description:
-      "Experiencias gastronómicas y bebidas para todos tus invitados.",
+      "Convierte tu evento en una experiencia llena de música, diversión y momentos inolvidables.",
     image:
       "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
-    imageAlt: "Mesa con servicio de catering para un evento",
+    imageAlt: "Personas cantando y disfrutando de una sesión de karaoke",
+  },
+  {
+    title: "Producción de eventos",
+    description:
+      "En Martz Entertainment hacemos realidad tus ideas, creando eventos únicos que combinan creatividad y logística.",
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
+    imageAlt: "Equipo coordinando la producción y logística de un evento",
+  },
+  {
+    title: "Trios",
+    description:
+      "Disfruta de la magia de la música en vivo con tríos que llenan cada ocasión de romanticismo, tradición y emoción.",
+    image:
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
+    imageAlt: "Trío musical tocando en vivo durante una celebración",
   },
 ];
 
 export default function Home() {
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [displayedHeroImage, setDisplayedHeroImage] = useState(
+    heroSlides[0].image,
+  );
+  const [loadedHeroImages, setLoadedHeroImages] = useState(
+    () => new Set<string>(),
+  );
   const location = useLocation();
   const navigate = useNavigate();
-  const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [contactStatus, setContactStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
   const [contactErrorMessage, setContactErrorMessage] = useState("");
-  const [activeLeadForm, setActiveLeadForm] = useState<"cliente" | "talento" | null>(null);
+  const [activeLeadForm, setActiveLeadForm] = useState<
+    "cliente" | "talento" | null
+  >(null);
 
   useEffect(() => {
     if (location.pathname !== "/" || !location.state) return;
@@ -372,7 +537,8 @@ export default function Home() {
     }
 
     window.addEventListener("open-lead-form", handleOpenLeadForm);
-    return () => window.removeEventListener("open-lead-form", handleOpenLeadForm);
+    return () =>
+      window.removeEventListener("open-lead-form", handleOpenLeadForm);
   }, []);
 
   useEffect(() => {
@@ -425,47 +591,148 @@ export default function Home() {
     <>
       <main>
         <section
-          className="hero-banner flex min-h-screen lg:min-h-[80vh]  items-center overflow-hidden px-6 py-12 sm:px-12 lg:px-20"
-          aria-labelledby="hero-title"
+          className="hero-banner isolate relative flex min-h-screen items-center overflow-hidden lg:min-h-[80vh]"
+          aria-label="Encuentra el entretenimiento ideal para tu evento"
+          style={{
+            backgroundImage: loadedHeroImages.has(heroSlides[0].image)
+              ? undefined
+              : `url("${heroSlides[0].image}")`,
+          }}
         >
-          <div className="mx-auto w-full max-w-6xl">
-            <div className="max-w-107.5">
-              <h1 id="hero-title" className="leading-none">
-                <span className="block font-hero text-[2.65rem] uppercase text-[#26353a] sm:text-5xl">
-                  Encuentra el
-                </span>
-                <img
-                  className="-mt-1 block h-auto w-52 object-contain object-left sm:w-64"
-                  src="https://wp.martzentertainment.com/wp-content/uploads/2026/09/talento.png"
-                  alt="Talento"
-                />
-                <span className="mt-1 block font-hero text-[2.55rem] uppercase leading-[0.92] text-[#26353a] sm:text-5xl">
-                  Perfecto para tu evento
-                </span>
-              </h1>
+          {heroImages.map((image) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              aria-hidden="true"
+              onLoad={() => {
+                setLoadedHeroImages((loadedImages) => {
+                  if (loadedImages.has(image)) return loadedImages;
+                  return new Set(loadedImages).add(image);
+                });
+                if (heroSlides[activeHeroSlide].image === image) {
+                  setDisplayedHeroImage(image);
+                }
+              }}
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none"
+              style={{
+                opacity: displayedHeroImage === image ? 1 : 0,
+              }}
+            />
+          ))}
+          <Swiper
+            modules={[Navigation]}
+            direction="vertical"
+            navigation={{
+              prevEl: ".hero-slide-prev",
+              nextEl: ".hero-slide-next",
+            }}
+            onSlideChange={(swiper) => {
+              const nextSlide = swiper.realIndex;
+              const nextImage = heroSlides[nextSlide].image;
+              setActiveHeroSlide(nextSlide);
+              if (loadedHeroImages.has(nextImage)) {
+                setDisplayedHeroImage(nextImage);
+              }
+            }}
+            className="hero-swiper relative z-10 mx-auto h-screen w-full max-w-6xl lg:h-[80vh]"
+          >
+            {heroSlides.map((slide, index) => {
+              const Heading = index === 0 ? "h1" : "h2";
 
-              <p className="mt-4 max-w-90 text-sm leading-snug text-[#5d6b6e] sm:text-base">
-                Conectamos a los mejores artistas con clientes que buscan {" "}
-                <span className="font-montserrat-bold">entretenimiento excepcional</span>.
-              </p>
+              return (
+                <SwiperSlide key={slide.italicTitle}>
+                  <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-start px-6 py-12 sm:px-12 lg:px-20">
+                    <div
+                      className="hero-slide-content max-w-107.5"
+                      aria-hidden={index !== activeHeroSlide}
+                      inert={index !== activeHeroSlide}
+                    >
+                      <Heading className="leading-none">
+                        <span className="block font-hero text-[2.65rem] uppercase text-white sm:text-5xl">
+                          {slide.title}
+                        </span>
+                        <span className="hero-italic-title mt-1 block font-banner-script text-[3.5rem] leading-[0.92] text-[#36106f] sm:text-7xl">
+                          {slide.italicTitle}
+                        </span>
+                      </Heading>
 
-              <div className="mt-6 flex flex-nowrap gap-2">
-                <button
-                  className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-[#ec27cb] px-3 py-2 font-heading text-xs font-bold text-white transition-colors hover:bg-[#d51ab5] sm:px-4 sm:text-sm"
-                  type="button"
-                  onClick={() => setActiveLeadForm("cliente")}
-                >
-                  Cotizar evento
-                </button>
-                <button
-                  className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-[#36106f] px-3 py-2 font-heading text-xs font-bold text-white transition-colors hover:bg-[#260950] sm:px-4 sm:text-sm"
-                  type="button"
-                  onClick={() => setActiveLeadForm("talento")}
-                >
-                  Registrar talento
-                </button>
-              </div>
-            </div>
+                      <div className="mt-4 max-w-90 space-y-2 text-sm leading-snug text-white sm:text-base">
+                        {slide.description.map((paragraph, paragraphIndex) => (
+                          <p
+                            key={`${slide.italicTitle}-paragraph-${paragraphIndex}`}
+                          >
+                            {paragraph.map((segment, segmentIndex) => (
+                              <span
+                                key={`${segment.text}-${segmentIndex}`}
+                                className={
+                                  segment.font === "hero"
+                                    ? "font-hero"
+                                    : undefined
+                                }
+                              >
+                                {segment.text}
+                              </span>
+                            ))}
+                          </p>
+                        ))}
+                      </div>
+
+                      <div className="mt-6 flex flex-nowrap gap-2">
+                        <button
+                          className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-[#ec27cb] px-3 py-2 font-heading text-xs font-bold text-white transition-colors hover:bg-[#d51ab5] sm:px-4 sm:text-sm"
+                          type="button"
+                          onClick={() => setActiveLeadForm("cliente")}
+                        >
+                          Cotizar evento
+                        </button>
+                        <button
+                          className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-[#36106f] px-3 py-2 font-heading text-xs font-bold text-white transition-colors hover:bg-[#260950] sm:px-4 sm:text-sm"
+                          type="button"
+                          onClick={() => setActiveLeadForm("talento")}
+                        >
+                          Registrar talento
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </SwiperSlide>
+              );
+            })}
+          </Swiper>
+          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 flex-row gap-2">
+            <button
+              className="hero-slide-prev flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#36106f] shadow transition-colors hover:bg-white"
+              type="button"
+              aria-label="Slide anterior"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-5 w-5 fill-none stroke-current"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 15 6-6 6 6" />
+              </svg>
+            </button>
+            <button
+              className="hero-slide-next flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#36106f] shadow transition-colors hover:bg-white"
+              type="button"
+              aria-label="Siguiente slide"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-5 w-5 fill-none stroke-current"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
           </div>
         </section>
 
@@ -583,9 +850,7 @@ export default function Home() {
                     <div className="mb-3 flex h-14 items-center justify-center text-[#ec00bf]">
                       <img src={value.icon} className={value.height} />
                     </div>
-                    <h3 className=" font-bold text-[#555]">
-                      {value.title}
-                    </h3>
+                    <h3 className=" font-bold text-[#555]">{value.title}</h3>
                     <p className="mt-2 max-w-55 text-sm leading-snug text-[#5e5e5e] pb-4">
                       {value.description}
                     </p>
@@ -597,7 +862,6 @@ export default function Home() {
                 </SwiperSlide>
               ))}
             </Swiper>
-
           </div>
         </section>
 
@@ -951,6 +1215,7 @@ export default function Home() {
                   prevEl: ".service-cards-prev",
                   nextEl: ".service-cards-next",
                 }}
+                loop
                 slidesPerView={1.15}
                 spaceBetween={14}
                 breakpoints={{
@@ -973,7 +1238,7 @@ export default function Home() {
                         aria-hidden="true"
                       />
                       <div className="relative z-10 px-5 py-6 text-white">
-                        <h3 className="text-base font-bold sm:text-lg">
+                        <h3 className="text-base font-bold sm:text-xl">
                           {service.title}
                         </h3>
                         <p className="mt-3 text-left text-sm leading-snug text-white/90">
@@ -1167,18 +1432,27 @@ export default function Home() {
 
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="w-full max-w-[540px]">
-              <h2 id="contact-title" className="text-2xl font-bold text-white sm:text-3xl">
+              <h2
+                id="contact-title"
+                className="text-2xl font-bold text-white sm:text-3xl"
+              >
                 Contáctanos
               </h2>
               <h3 className="mt-1 text-lg font-bold text-white sm:text-xl">
                 Solicita más información
               </h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/80">
-                Completa el formulario y nos pondremos en contacto contigo a la brevedad.
+                Completa el formulario y nos pondremos en contacto contigo a la
+                brevedad.
               </p>
 
-              <form className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={handleContactSubmit}>
-                <label className="sr-only" htmlFor="contact-name">Nombre</label>
+              <form
+                className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2"
+                onSubmit={handleContactSubmit}
+              >
+                <label className="sr-only" htmlFor="contact-name">
+                  Nombre
+                </label>
                 <input
                   className="min-h-[54px] min-w-0 rounded-xl border border-white/10 bg-white/20 px-5 text-sm text-white outline-none placeholder:text-white/85 focus:border-white/60 focus:ring-2 focus:ring-white/25"
                   id="contact-name"
@@ -1189,7 +1463,9 @@ export default function Home() {
                   required
                 />
 
-                <label className="sr-only" htmlFor="contact-email">Email</label>
+                <label className="sr-only" htmlFor="contact-email">
+                  Email
+                </label>
                 <input
                   className="min-h-[54px] min-w-0 rounded-xl border border-white/10 bg-white/20 px-5 text-sm text-white outline-none placeholder:text-white/85 focus:border-white/60 focus:ring-2 focus:ring-white/25"
                   id="contact-email"
@@ -1200,7 +1476,9 @@ export default function Home() {
                   required
                 />
 
-                <label className="sr-only" htmlFor="contact-phone">Teléfono</label>
+                <label className="sr-only" htmlFor="contact-phone">
+                  Teléfono
+                </label>
                 <input
                   className="min-h-[54px] min-w-0 rounded-xl border border-white/10 bg-white/20 px-5 text-sm text-white outline-none placeholder:text-white/85 focus:border-white/60 focus:ring-2 focus:ring-white/25"
                   id="contact-phone"
@@ -1210,7 +1488,9 @@ export default function Home() {
                   autoComplete="tel"
                 />
 
-                <label className="sr-only" htmlFor="contact-subject">Asunto</label>
+                <label className="sr-only" htmlFor="contact-subject">
+                  Asunto
+                </label>
                 <input
                   className="min-h-[54px] min-w-0 rounded-xl border border-white/10 bg-white/20 px-5 text-sm text-white outline-none placeholder:text-white/85 focus:border-white/60 focus:ring-2 focus:ring-white/25"
                   id="contact-subject"
@@ -1220,7 +1500,9 @@ export default function Home() {
                   required
                 />
 
-                <label className="sr-only" htmlFor="contact-message">Mensaje</label>
+                <label className="sr-only" htmlFor="contact-message">
+                  Mensaje
+                </label>
                 <textarea
                   className="min-h-[190px] min-w-0 resize-y rounded-xl border border-white/10 bg-white/20 px-5 py-4 text-sm text-white outline-none placeholder:text-white/85 focus:border-white/60 focus:ring-2 focus:ring-white/25 sm:col-span-2"
                   id="contact-message"
@@ -1236,9 +1518,7 @@ export default function Home() {
                     name="aceptaPoliticaPrivacidad"
                     required
                   />
-                  <span>
-                    Acepto la política de privacidad.
-                  </span>
+                  <span>Acepto la política de privacidad.</span>
                 </label>
 
                 <button
@@ -1246,7 +1526,9 @@ export default function Home() {
                   type="submit"
                   disabled={contactStatus === "sending"}
                 >
-                  {contactStatus === "sending" ? "Enviando..." : "Enviar Mensaje"}
+                  {contactStatus === "sending"
+                    ? "Enviando..."
+                    : "Enviar Mensaje"}
                 </button>
 
                 {contactStatus === "success" && (
@@ -1275,7 +1557,11 @@ export default function Home() {
             className="my-auto max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-labelledby={activeLeadForm === "cliente" ? "form-cliente-title" : "form-talento-title"}
+            aria-labelledby={
+              activeLeadForm === "cliente"
+                ? "form-cliente-title"
+                : "form-talento-title"
+            }
           >
             {activeLeadForm === "cliente" ? (
               <FormCliente onClose={() => setActiveLeadForm(null)} />
