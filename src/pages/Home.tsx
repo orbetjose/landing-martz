@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
 import FormCliente from "../components/FormCliente";
 import FormTalento from "../components/FormTalento";
 import { getFormApiEndpoint, submitLeadForm } from "../components/leadFormApi";
@@ -450,7 +451,7 @@ const serviceCards = [
     description:
       "Cantantes talentosos y shows en vivo que llenan tu evento de emoción, energía y música inolvidable.",
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/music-image.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/cantantes.png",
     imageAlt: "Cantante interpretando música en vivo durante un evento",
   },
   {
@@ -458,7 +459,7 @@ const serviceCards = [
     description:
       "DJs profesionales, mezclas increíbles y la mejor energía para mantener la fiesta encendida.",
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/fotografia-image.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/DJ.png",
     imageAlt: "DJ mezclando música para animar la fiesta",
   },
   {
@@ -466,7 +467,7 @@ const serviceCards = [
     description:
       "Convierte tu evento en una experiencia llena de música, diversión y momentos inolvidables.",
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/Karake.png",
     imageAlt: "Personas cantando y disfrutando de una sesión de karaoke",
   },
   {
@@ -474,7 +475,7 @@ const serviceCards = [
     description:
       "En Martz Entertainment hacemos realidad tus ideas, creando eventos únicos que combinan creatividad y logística.",
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/produccion.png",
     imageAlt: "Equipo coordinando la producción y logística de un evento",
   },
   {
@@ -482,7 +483,7 @@ const serviceCards = [
     description:
       "Disfruta de la magia de la música en vivo con tríos que llenan cada ocasión de romanticismo, tradición y emoción.",
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/09/catering-image.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/trios.png",
     imageAlt: "Trío musical tocando en vivo durante una celebración",
   },
 ];
@@ -1210,12 +1211,16 @@ export default function Home() {
               </button>
 
               <Swiper
-                modules={[Navigation]}
+                modules={[Navigation, Autoplay]}
                 navigation={{
                   prevEl: ".service-cards-prev",
                   nextEl: ".service-cards-next",
                 }}
                 loop
+                autoplay={{
+                  delay: 3000,
+                  disableOnInteraction: false,
+                }}
                 slidesPerView={1.15}
                 spaceBetween={14}
                 breakpoints={{
@@ -1226,16 +1231,12 @@ export default function Home() {
               >
                 {serviceCards.map((service) => (
                   <SwiperSlide key={service.title} className="h-auto">
-                    <article className="group relative flex aspect-3/4 h-full min-h-62.5 items-center justify-center overflow-hidden rounded-lg bg-[#32105a] text-center">
+                    <article className="group relative flex aspect-3/4 h-full min-h-62.5 items-center justify-center overflow-hidden rounded-lg text-center px-4">
                       <img
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         src={service.image}
                         alt={service.imageAlt}
                         loading="lazy"
-                      />
-                      <div
-                        className="absolute inset-0 bg-linear-to-t from-[#250642]/90 via-[#250642]/35 to-[#250642]/10"
-                        aria-hidden="true"
                       />
                       <div className="relative z-10 px-5 py-6 text-white">
                         <h3 className="text-base font-bold sm:text-xl">
