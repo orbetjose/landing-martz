@@ -40,7 +40,7 @@ const heroSlides: HeroSlide[] = [
       ],
     ],
     image:
-      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/KARAOKE.webp",
+      "https://wp.martzentertainment.com/wp-content/uploads/2026/12/banner-KARAOKE.webp",
   },
   {
     title: "Haz de tu evento",
@@ -622,11 +622,15 @@ export default function Home() {
             />
           ))}
           <Swiper
-            modules={[Navigation]}
+            modules={[Navigation, Autoplay]}
             direction="vertical"
             navigation={{
               prevEl: ".hero-slide-prev",
               nextEl: ".hero-slide-next",
+            }}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
             }}
             onSlideChange={(swiper) => {
               const nextSlide = swiper.realIndex;
